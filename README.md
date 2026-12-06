@@ -1,5 +1,7 @@
 # iot-incident-agent
 
+**[Live demo: https://iot-incident-agent.vercel.app](https://iot-incident-agent.vercel.app)** (results from this repo's committed synthetic-data run)
+
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Runs offline](https://img.shields.io/badge/LLM-optional%20(Ollama)-lightgrey)
