@@ -1,0 +1,139 @@
+{
+  "devices": 40,
+  "rows": 53688,
+  "injected_incidents": 30,
+  "detected_incidents": 30,
+  "scores_seed": [
+    {
+      "kind": "battery_drain",
+      "injected": 6,
+      "detected": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "median_delay_min": 105.0
+    },
+    {
+      "kind": "stuck_sensor",
+      "injected": 6,
+      "detected": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "median_delay_min": 0.0
+    },
+    {
+      "kind": "retry_storm",
+      "injected": 6,
+      "detected": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "median_delay_min": 0.0
+    },
+    {
+      "kind": "offline",
+      "injected": 6,
+      "detected": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "median_delay_min": 0.0
+    },
+    {
+      "kind": "temp_spike",
+      "injected": 6,
+      "detected": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "median_delay_min": 0.0
+    },
+    {
+      "kind": "all",
+      "injected": 30,
+      "detected": 30,
+      "precision": 1.0,
+      "recall": 1.0,
+      "median_delay_min": 0.0
+    }
+  ],
+  "retry_storm_excess_calls": 6058,
+  "retry_storm_cost_usd": 2.42,
+  "assumed_price_per_1k_calls": 0.4,
+  "explainer": "template",
+  "explanation_sources": {
+    "template": 30
+  },
+  "alerts_by_detector": {
+    "naive z-score (|z| > 3)": {
+      "retry_storm": 65,
+      "stuck_sensor": 6,
+      "temp_spike": 6,
+      "battery_drain": 6,
+      "offline": 6
+    },
+    "robust (seasonal + workload)": {
+      "stuck_sensor": 6,
+      "retry_storm": 6,
+      "temp_spike": 6,
+      "battery_drain": 6,
+      "offline": 6
+    }
+  },
+  "benchmark": [
+    {
+      "difficulty": "standard",
+      "detector": "naive z-score (|z| > 3)",
+      "precision": 0.349,
+      "recall": 1.0,
+      "f1": 0.518,
+      "per_kind_recall": {
+        "battery_drain": 1.0,
+        "stuck_sensor": 1.0,
+        "retry_storm": 1.0,
+        "offline": 1.0,
+        "temp_spike": 1.0
+      }
+    },
+    {
+      "difficulty": "standard",
+      "detector": "robust (seasonal + workload)",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "per_kind_recall": {
+        "battery_drain": 1.0,
+        "stuck_sensor": 1.0,
+        "retry_storm": 1.0,
+        "offline": 1.0,
+        "temp_spike": 1.0
+      }
+    },
+    {
+      "difficulty": "hard",
+      "detector": "naive z-score (|z| > 3)",
+      "precision": 0.311,
+      "recall": 0.817,
+      "f1": 0.451,
+      "per_kind_recall": {
+        "battery_drain": 1.0,
+        "stuck_sensor": 1.0,
+        "retry_storm": 0.65,
+        "offline": 1.0,
+        "temp_spike": 0.433
+      }
+    },
+    {
+      "difficulty": "hard",
+      "detector": "robust (seasonal + workload)",
+      "precision": 1.0,
+      "recall": 0.967,
+      "f1": 0.983,
+      "per_kind_recall": {
+        "battery_drain": 1.0,
+        "stuck_sensor": 1.0,
+        "retry_storm": 0.833,
+        "offline": 1.0,
+        "temp_spike": 1.0
+      }
+    }
+  ],
+  "bench_seeds": 10,
+  "seed": 42
+}
