@@ -35,17 +35,21 @@ battery = next(s for s in R["scores_seed"] if s["kind"] == "battery_drain")
 
 def first_triage_note(report_text: str) -> dict[str, object]:
     """Pull the first triage note block from docs/incident_report.md."""
+    # Single-line fields only; do not use DOTALL or "- .+" will swallow later notes.
     m = re.search(
         r"### \[(?P<sev>[A-Z]+)\] (?P<id>[^\n]+)\n\n"
-        r"(?P<body>.+?)\n\n"
-        r"\*\*Likely cause:\*\* (?P<cause>.+?)\n\n"
-        r"\*\*Actions:\*\*\n(?P<actions>(?:- .+\n)+)",
+        r"(?P<body>[^\n]+)\n\n"
+        r"\*\*Likely cause:\*\* (?P<cause>[^\n]+)\n\n"
+        r"\*\*Actions:\*\*\n(?P<actions>(?:- [^\n]+\n)+)",
         report_text,
-        re.S,
     )
     if not m:
         raise SystemExit("no triage note found in docs/incident_report.md")
-    actions = [line[2:].strip() for line in m.group("actions").strip().splitlines() if line.startswith("- ")]
+    actions = [
+        line[2:].strip()
+        for line in m.group("actions").strip().splitlines()
+        if line.startswith("- ")
+    ]
     return {
         "severity": m.group("sev"),
         "id": m.group("id").strip(),

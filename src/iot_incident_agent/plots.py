@@ -59,7 +59,12 @@ def plot_examples(
         for d in detected:
             if d.device_id == t.device_id and d.kind == kind:
                 ax.axvspan(d.start, d.end, color=_BAD, alpha=0.28, label="detected incident")
-        ax.set_title(f"{kind.replace('_', ' ')} on {t.device_id} ({m})", fontsize=10, loc="left")
+        ax.set_title(
+            f"{kind.replace('_', ' ')} on {t.device_id} ({m})",
+            fontsize=10,
+            loc="left",
+            color=_FG,
+        )
         _style_dark(ax)
         leg = ax.legend(loc="upper right", fontsize=8, frameon=True, framealpha=0.95)
         leg.get_frame().set_facecolor(_CARD)
@@ -102,7 +107,7 @@ def plot_dashboard(
                 )
         ax.set_xticks(range(len(diffs)), diffs)
         ax.set_ylim(0, 1.12)
-        ax.set_title(f"Event-level {metric} (mean of 10 seeds)", fontsize=10)
+        ax.set_title(f"Event-level {metric} (mean of 10 seeds)", fontsize=10, color=_FG)
         _style_dark(ax)
 
     ax = axes[2]
@@ -112,7 +117,7 @@ def plot_dashboard(
         xs = [i + (j - 0.5) * width for i in range(len(labels))]
         ax.bar(xs, vals, width, color=colors[j], label=det)
     ax.set_xticks(range(len(labels)), [k.replace("_", "\n") for k in labels], fontsize=8)
-    ax.set_title("Alert volume by kind (demo fleet, seed 42)", fontsize=10)
+    ax.set_title("Alert volume by kind (demo fleet, seed 42)", fontsize=10, color=_FG)
     _style_dark(ax)
     handles, labels_ = axes[0].get_legend_handles_labels()
     fig.legend(
