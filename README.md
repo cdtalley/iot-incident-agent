@@ -20,9 +20,12 @@ Companies with fleets of connected devices get flooded with alerts, and many of 
 
 ## Production context
 
-This project grew out of Drake Talley's data science work at SentriLock (2022–2025) on IoT device telemetry and access-event data, which delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
+This repository is not a port of an employer system. Everything in [Results](#results-synthetic-data) and the [Metrics dashboard](#metrics-dashboard) below comes from running this code on synthetic data.
 
-Those are results from production work, not from this repository. Everything in [Results](#results-synthetic-data) and the [Metrics dashboard](#metrics-dashboard) below comes from running this code on synthetic data.
+## Design decisions
+
+- The default detector (`detect.py`, method `"robust"`) scores battery and temperature against a seasonal residual, and API calls against the device's own event workload. A single global z-score treats a busy hour as a fault.
+- Nearby anomalous windows are merged into one incident, and alerts shadowed by a stronger fault on the same device are suppressed, so one failure does not become a page per window.
 
 ---
 
