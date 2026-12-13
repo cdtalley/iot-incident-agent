@@ -170,6 +170,7 @@ example_note = triage_note(
 )
 
 body = ""
+body += section("plain", "In plain language", "<p>Companies with fleets of connected devices get flooded with alerts, and many of them are just normal busy-hour traffic. This project learns what normal looks like for each device at each time of day, flags only real problems such as a dying battery or a retry loop, and writes a short note with the likely cause and a dollar cost. On a synthetic fleet with 30 planted faults it raised 30 alerts and found all 30, where a basic alarm raised 89. An operations team gets fewer false alarms and a clear first step for each real one.</p>")
 body += section(
     "what",
     "What it does",
