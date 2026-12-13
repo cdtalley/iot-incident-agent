@@ -20,7 +20,9 @@ Companies with fleets of connected devices get flooded with alerts, and many of 
 
 ## Production context
 
-This repository is not a port of an employer system. Everything in [Results](#results-synthetic-data) and the [Metrics dashboard](#metrics-dashboard) below comes from running this code on synthetic data.
+At SentriLock (2022–2025), Drake Talley owned the data science and analytics on IoT device telemetry and access-event data. That production work delivered **50% lower cloud cost, 80% fewer failures, and 35% less downtime**.
+
+Those are results from production work, not from this repository. Everything in [Results](#results-synthetic-data) and the [Metrics dashboard](#metrics-dashboard) below comes from running this code on synthetic data.
 
 ## Design decisions
 
