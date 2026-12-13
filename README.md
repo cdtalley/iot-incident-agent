@@ -2,6 +2,8 @@
 
 **[Live demo: https://iot-incident-agent.vercel.app](https://iot-incident-agent.vercel.app)** (results from this repo's committed synthetic-data run)
 
+[![Live demo page: top of the page, desktop](docs/demo-screenshot.png)](https://iot-incident-agent.vercel.app)
+
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Runs offline](https://img.shields.io/badge/LLM-optional%20(Ollama)-lightgrey)
@@ -11,6 +13,10 @@
 A fleet of battery-powered, cloud-connected devices fails in a handful of recurring ways: a firmware retry loop that hammers the API, a battery that collapses, a sensor that freezes, a device that drops off the network. Each one costs money or uptime, and a plain z-score alarm buries the real ones under noise from normal daily traffic. This project detects those failure modes with methods that respect the shape of the data, turns each incident into a grounded triage note, and puts a dollar figure on the wasted API traffic.
 
 ![Detected incidents on synthetic telemetry](docs/incidents.png)
+
+## In plain language
+
+Companies with fleets of connected devices get flooded with alerts, and many of them are just normal busy-hour traffic. This project learns what normal looks like for each device at each time of day, flags only real problems such as a dying battery or a retry loop, and writes a short note with the likely cause and a dollar cost. On a synthetic fleet with 30 planted faults it raised 30 alerts and found all 30, where a basic alarm raised 89. An operations team gets fewer false alarms and a clear first step for each real one.
 
 ## Production context
 
